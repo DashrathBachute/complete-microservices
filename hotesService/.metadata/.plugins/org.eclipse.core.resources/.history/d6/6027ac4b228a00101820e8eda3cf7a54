@@ -1,0 +1,23 @@
+package com.dash.user.service.usersrvice.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.dash.user.service.usersrvice.entity.User;
+import com.dash.user.service.usersrvice.services.UserService;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+	
+	@Autowired 
+	private UserService userService;
+
+	public ResponseEntity<User> saveUser(@ResponseBody User user) {
+		
+	}
+	
+}

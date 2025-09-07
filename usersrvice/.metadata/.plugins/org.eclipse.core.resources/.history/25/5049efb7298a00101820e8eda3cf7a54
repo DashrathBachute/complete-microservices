@@ -1,0 +1,5 @@
+package com.hotelservice.hotesService.serviceimpl;
+
+public class HotelServiceImpl {
+
+}

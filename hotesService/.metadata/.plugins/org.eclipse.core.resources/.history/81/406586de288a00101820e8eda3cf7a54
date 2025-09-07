@@ -1,0 +1,5 @@
+package com.hotelservice.hotesService.entity;
+
+public class Hotel {
+
+}

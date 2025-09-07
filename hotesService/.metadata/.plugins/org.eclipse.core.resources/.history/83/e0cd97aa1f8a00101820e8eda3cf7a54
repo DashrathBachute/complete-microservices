@@ -1,0 +1,7 @@
+package com.dash.user.service.usersrvice.serviceimpl;
+
+import com.dash.user.service.usersrvice.services.UserService;
+
+public class UserServiceImpl implements UserService{
+
+}

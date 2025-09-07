@@ -1,0 +1,5 @@
+package com.ratingService.ratingService.entity;
+
+public class Rating {
+
+}

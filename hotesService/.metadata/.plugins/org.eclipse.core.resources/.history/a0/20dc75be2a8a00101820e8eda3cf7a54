@@ -1,0 +1,9 @@
+package com.hotelservice.hotesService.exception;
+
+public class ResourceNotFoundException {
+	
+	public ResourceNotFoundException() {
+		super("Resource Not found Exception  on the Server !!!");
+	}
+
+}

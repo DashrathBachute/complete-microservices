@@ -1,0 +1,5 @@
+package com.ratingService.ratingService.service;
+
+public interface RatingService {
+
+}

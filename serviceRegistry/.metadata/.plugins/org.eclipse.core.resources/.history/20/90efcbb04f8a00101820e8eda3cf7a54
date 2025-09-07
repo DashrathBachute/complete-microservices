@@ -1,0 +1,64 @@
+package com.dash.user.service.usersrvice.serviceimpl;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.dash.user.service.usersrvice.entity.Hotel;
+import com.dash.user.service.usersrvice.entity.Rating;
+import com.dash.user.service.usersrvice.entity.User;
+import com.dash.user.service.usersrvice.exception.ResourceNotFoundException;
+import com.dash.user.service.usersrvice.repository.UserRepository;
+import com.dash.user.service.usersrvice.services.UserService;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Service
+public class UserServiceImpl implements UserService{
+	
+	@Autowired
+	private UserRepository userRepository;
+	
+	@Autowired
+	private RestTemplate restTemplate;
+	
+	private Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
+
+	@Override
+	public User save(User user) {
+		String uuid = UUID.randomUUID().toString();
+		user.setUserId(uuid);
+		return userRepository.save(user);
+	}
+
+	@Override
+	public List<User> getAllUser() {
+		return userRepository.findAll();
+	}
+
+	@Override
+	public User getUser(String userId) {
+		User user =  userRepository.findById(userId).orElseThrow(()->new ResourceNotFoundException("User with give id is not found on the Server "+userId));
+	    List<Rating> rating =  restTemplate.getForObject("http://localhost:8083/ratings/userId/"+userId, ArrayList.class);
+	    logger.info("{} ",rating);
+	    
+	   List<Rating> ratingList =  rating.stream().map(list -> {
+		   
+		ResponseEntity<Hotel> hotelen =  restTemplate.getForEntity("http://localhost:8082/hotels/"+userId, Hotel.class);
+		Hotel hotel = hotelen.getBody();
+	    }).collect(Collectors.toList());
+	    
+	    user.setRating(ratingList);
+	    return user;
+	}
+
+}

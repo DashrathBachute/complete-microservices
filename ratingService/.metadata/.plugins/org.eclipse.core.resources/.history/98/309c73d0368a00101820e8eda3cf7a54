@@ -1,0 +1,36 @@
+package com.ratingService.ratingService.serviceImpl;
+
+import java.util.List;
+import java.util.UUID;
+
+import com.ratingService.ratingService.entity.Rating;
+import com.ratingService.ratingService.service.RatingService;
+
+public class RatingServiceImpl implements RatingService {
+
+	@Override
+	public Rating save(Rating rating) {
+		String uuid  = UUID.randomUUID().toString();
+		rating.setRatingId(uuid);
+		return null;
+	}
+
+	@Override
+	public List<Rating> getAllRating() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Rating> getByUserId(String userId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<Rating> getAllByHotel(String hotelId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

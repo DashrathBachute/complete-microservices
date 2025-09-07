@@ -1,0 +1,15 @@
+server:
+  port: 8084
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: USER-SERVICE
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/**
+        - id: HRMS-SERVICE
+          uri: lb://HRMS
+          predicates:
+            - Path=/hrms/**

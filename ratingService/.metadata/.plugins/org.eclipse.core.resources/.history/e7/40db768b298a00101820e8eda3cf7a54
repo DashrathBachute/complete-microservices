@@ -1,0 +1,5 @@
+package com.hotelservice.hotesService.controller;
+
+public class HotelController {
+
+}

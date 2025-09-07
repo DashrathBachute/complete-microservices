@@ -1,0 +1,5 @@
+package com.dash.user.service.usersrvice.payload;
+
+public class ApiResponse {
+
+}

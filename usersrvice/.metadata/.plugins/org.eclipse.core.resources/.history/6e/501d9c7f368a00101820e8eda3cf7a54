@@ -1,0 +1,7 @@
+package com.ratingService.ratingService.serviceImpl;
+
+import com.ratingService.ratingService.service.RatingService;
+
+public class RatingServiceImpl implements RatingService {
+
+}

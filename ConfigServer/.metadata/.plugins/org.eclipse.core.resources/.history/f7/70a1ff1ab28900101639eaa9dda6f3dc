@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  jpa:
+       show-sql: true
+	    database: POSTGRESQL
+	    hibernate:
+	      ddl-auto: update
+	    open-in-view: false    
+	    properties:
+	      org:
+	        hibernate:
+	          envers:
+	            audit-table-suffix: _HISTORY
+	            revision-field-name: REVISION_ID
+	            revision-type-field-name: REVISION_TYPE
+  datasource:
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 60000
+      auto-commit: true
+      driver-class-name: org.postgresql.Driver
+      leak-detection-threshold: 2000
+    username: postgres
+    #url: jdbc:postgresql://nmmc11sep2024-2.ctywlzeomkov.ap-south-1.rds.amazonaws.com:5432/nmmc_prod
+    #password: postgres
+    url: jdbc:postgresql://180.149.243.98:5432/nmmc_prod
+    password: _@$h!$H@1061

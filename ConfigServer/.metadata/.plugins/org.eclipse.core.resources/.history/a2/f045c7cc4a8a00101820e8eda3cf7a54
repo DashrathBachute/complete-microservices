@@ -1,0 +1,5 @@
+package com.dash.user.service.usersrvice.config;
+
+public class Config {
+
+}

@@ -1,0 +1,5 @@
+package com.dash.user.service.usersrvice.entity;
+
+public class User {
+
+}

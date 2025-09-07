@@ -1,0 +1,7 @@
+package com.hotelservice.hotesService.serviceimpl;
+
+import com.hotelservice.hotesService.service.HotelService;
+
+public class HotelServiceImpl implements HotelService {
+
+}

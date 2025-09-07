@@ -1,0 +1,16 @@
+package com.dash.user.service.usersrvice.exception;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.dash.user.service.usersrvice.payload.ApiResponse;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+	@ExceptionHandler(Reso)
+	public ResponseEntity<ApiResponse> handlerResourceNotFoundException(){
+		
+	}
+}

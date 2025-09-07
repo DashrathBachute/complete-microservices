@@ -1,0 +1,5 @@
+package com.hotelservice.hotesService.service;
+
+public interface HotelService {
+
+}
